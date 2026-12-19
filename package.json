@@ -1,0 +1,19 @@
+{
+  "name": "auto-compartido",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/logica.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@fontsource/overpass": "^5.3.1",
+    "@fontsource/overpass-mono": "^5.3.1",
+    "esbuild": "^0.25.12"
+  }
+}

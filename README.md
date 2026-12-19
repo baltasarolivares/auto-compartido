@@ -1,0 +1,51 @@
+# Auto Compartido
+
+App familiar para repartir la bencina de los autos compartidos (Maxus T60 y Subaru XV) entre Balta, Cande, Cleme y Magi, según los kilómetros que maneja cada uno.
+
+## Cómo funciona
+
+- Entras, eliges tu nombre, eliges el auto y luego **Iniciar manejada** o **Cargar bencina**.
+- Al iniciar, anotas el odómetro: check si calza con el último registro, cruz si no calza (igual te deja partir).
+- Si hay una manejada en curso, nadie más puede partir en ese auto. La app pregunta "¿Eres Cande?":
+  - **Sí**: seguir manejando, terminar la manejada o cargar bencina.
+  - **No**: cerrar la manejada de Cande y comenzar la tuya con el mismo kilometraje. Los km de Cande quedan **por confirmar** (probable: Cande).
+- Cada boleta con estanque lleno reparte su monto según los km de cada uno desde la boleta anterior. Cargar en plena manejada la corta en dos.
+- Los km por confirmar se confirman en el historial ("¿Quién manejó?"). Si nadie los confirma en 30 días, se reparten entre los cuatro.
+- La ruedita de arriba muestra el historial mensual guardado en Supabase y lo descarga como tabla, por mes o completo: quién manejó, km, fecha, monto y monto por km, con las cargas de bencina entre medio y el corte de cada mes por persona.
+
+## Estructura
+
+- `public/`: la app (HTML, CSS y módulos de JavaScript, sin compilación).
+  - `js/app.js`: pantallas y acciones.
+  - `js/historial.js`, `js/reglas.js`, `js/cuentas.js`: lógica (historial, mensajes del odómetro, transferencias).
+  - `js/exportar.js`, `js/xlsx.js`: descarga del historial mensual como tabla (.xlsx).
+  - `js/config.js`: URL y llave publicable de Supabase.
+- `supabase/migrations/`: el esquema aplicado en el proyecto de Supabase "Auto Compartido" (`fpougkrqnadnxkrpimli`).
+- `tests/`: pruebas de lógica (`npm test`), prueba real de la API, escenario de muestra y capturas en celular.
+
+## Base de datos (Supabase)
+
+- Tablas: `miembros`, `autos`, `registros` (inicio y término de manejadas), `cargas`, `asignaciones_vacio` (km confirmados), `pagos`, `configuracion`.
+- Toda la lógica de reparto vive en vistas (`v_segmentos`, `v_vacios`, `v_ciclos`, `v_km_ciclo`, `v_saldos`, ...).
+- `app_estado(p_limite)` entrega todo lo que la app necesita en una sola llamada.
+- `cerrar_y_comenzar(...)` cierra la manejada abierta de otra persona y comienza la propia.
+- `v_historial_mensual` y `v_corte_mensual`: el historial de cada mes y su corte por persona.
+- Un trigger impide iniciar si hay una manejada en curso y rechaza kilometrajes menores al último registro.
+- Acceso abierto sin clave (decisión de la familia): cualquiera con el link puede ver y registrar.
+
+## Publicar en Vercel
+
+Desde esta carpeta, con la CLI de Vercel conectada a tu cuenta:
+
+```
+npx vercel deploy --prod
+```
+
+La primera vez crea el proyecto. `vercel.json` indica que se publica la carpeta `public/`.
+
+## Probar en local
+
+```
+cd public && python3 -m http.server 8000
+npm test
+```

@@ -1,0 +1,431 @@
+{
+  "ahora": "2026-12-19T17:02:23.712513+00:00",
+  "dias_para_repartir": 30,
+  "miembros": [
+    {
+      "id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "nombre": "Balta"
+    },
+    {
+      "id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "nombre": "Cande"
+    },
+    {
+      "id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "nombre": "Cleme"
+    },
+    {
+      "id": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "nombre": "Magi"
+    }
+  ],
+  "autos": [
+    {
+      "id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "nombre": "Maxus T60",
+      "ultimo_odometro": 52450,
+      "ultimo_tipo": "carga",
+      "ultimo_miembro": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "ultimo_en": "2026-12-19T17:02:21.874635+00:00",
+      "tenedor": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "manejada_desde_km": 52410,
+      "manejada_desde_en": "2026-12-19T17:02:21.57065+00:00",
+      "n_cargas": 3
+    },
+    {
+      "id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "nombre": "Subaru XV",
+      "ultimo_odometro": 31080,
+      "ultimo_tipo": "carga",
+      "ultimo_miembro": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "ultimo_en": "2026-11-21T12:00:00+00:00",
+      "tenedor": null,
+      "manejada_desde_km": null,
+      "manejada_desde_en": null,
+      "n_cargas": 1
+    }
+  ],
+  "eventos": [
+    {
+      "id": "7c8b55a2-1221-486e-acf5-6e390794f4c3",
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "miembro_id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "tipo": "toma",
+      "odometro": 31000,
+      "ocurrido_en": "2026-11-20T13:00:00+00:00",
+      "n": 1,
+      "tenedor": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "creado_por": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "01f54f86-72bb-4773-8d61-e7b689492bb5",
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "miembro_id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "tipo": "deja",
+      "odometro": 31080,
+      "ocurrido_en": "2026-11-20T23:00:00+00:00",
+      "n": 2,
+      "tenedor": null,
+      "creado_por": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "4f08dafb-b293-4392-8f9a-f5bfabd8b6d0",
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "miembro_id": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "tipo": "carga",
+      "odometro": 31080,
+      "ocurrido_en": "2026-11-21T12:00:00+00:00",
+      "n": 3,
+      "tenedor": null,
+      "creado_por": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "confirmado": true,
+      "monto": 30000,
+      "litros": null,
+      "estanque_lleno": true,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "2a9f127d-224e-43a7-9414-c28c9fe89273",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "tipo": "carga",
+      "odometro": 52000,
+      "ocurrido_en": "2026-11-28T13:00:00+00:00",
+      "n": 1,
+      "tenedor": null,
+      "creado_por": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "confirmado": true,
+      "monto": 60000,
+      "litros": null,
+      "estanque_lleno": true,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "b063a27f-6a83-4790-9e58-b5179553b6e0",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "tipo": "toma",
+      "odometro": 52000,
+      "ocurrido_en": "2026-11-28T13:30:00+00:00",
+      "n": 2,
+      "tenedor": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "creado_por": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "d72f234e-ad6f-497f-9adf-412c03370a35",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "tipo": "deja",
+      "odometro": 52120,
+      "ocurrido_en": "2026-11-28T21:00:00+00:00",
+      "n": 3,
+      "tenedor": null,
+      "creado_por": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "413ab8d2-0e33-422a-8962-a9f24050592c",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "tipo": "toma",
+      "odometro": 52120,
+      "ocurrido_en": "2026-11-30T12:00:00+00:00",
+      "n": 4,
+      "tenedor": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "creado_por": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "6310c097-e41e-45b6-a0f2-1443bf3014c5",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "tipo": "carga",
+      "odometro": 52200,
+      "ocurrido_en": "2026-12-01T15:00:00+00:00",
+      "n": 5,
+      "tenedor": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "creado_por": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "confirmado": true,
+      "monto": 25000,
+      "litros": null,
+      "estanque_lleno": true,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "9402f14c-8714-45fe-b2fd-5e39ed6aa67c",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "tipo": "deja",
+      "odometro": 52260,
+      "ocurrido_en": "2026-12-01T22:00:00+00:00",
+      "n": 6,
+      "tenedor": null,
+      "creado_por": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "b851db7f-de45-4f51-8481-c73a1f0e1b29",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "tipo": "toma",
+      "odometro": 52300,
+      "ocurrido_en": "2026-12-05T11:00:00+00:00",
+      "n": 7,
+      "tenedor": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "creado_por": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "f6d7fa5e-72cf-4fab-92f6-9b2b006bf20f",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "tipo": "deja",
+      "odometro": 52410,
+      "ocurrido_en": "2026-12-19T17:02:21.57065+00:00",
+      "n": 8,
+      "tenedor": null,
+      "creado_por": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "confirmado": false,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "ac359e90-004a-459a-a3a0-5b06527b33ba",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "tipo": "toma",
+      "odometro": 52410,
+      "ocurrido_en": "2026-12-19T17:02:21.57065+00:00",
+      "n": 9,
+      "tenedor": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "creado_por": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "confirmado": true,
+      "monto": null,
+      "litros": null,
+      "estanque_lleno": null,
+      "foto": null,
+      "foto_boleta": null
+    },
+    {
+      "id": "96ff4607-f2a6-4af7-b184-b79532fecefd",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "tipo": "carga",
+      "odometro": 52450,
+      "ocurrido_en": "2026-12-19T17:02:21.874635+00:00",
+      "n": 10,
+      "tenedor": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "creado_por": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "confirmado": true,
+      "monto": 10000,
+      "litros": null,
+      "estanque_lleno": false,
+      "foto": null,
+      "foto_boleta": null
+    }
+  ],
+  "vacios": [
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "km_desde": 52260,
+      "km_hasta": 52300,
+      "km": 40,
+      "km_asignados": 40,
+      "km_pendientes": 0,
+      "estado": "resuelto",
+      "sugerido": null,
+      "revelado_en": "2026-12-19T17:02:20.849929+00:00",
+      "se_reparte_el": "2027-01-18T17:02:20.849929+00:00"
+    },
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "km_desde": 52300,
+      "km_hasta": 52410,
+      "km": 110,
+      "km_asignados": 0,
+      "km_pendientes": 110,
+      "estado": "pendiente",
+      "sugerido": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "revelado_en": "2026-12-19T17:02:21.57065+00:00",
+      "se_reparte_el": "2027-01-18T17:02:21.57065+00:00"
+    }
+  ],
+  "asignaciones": [
+    {
+      "id": "01403e45-dcd9-4ce1-b4c4-4f471f841b65",
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "km_desde": 52260,
+      "km_hasta": 52300,
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "creado_en": "2026-12-19T17:02:23.127739+00:00"
+    }
+  ],
+  "ciclos": [
+    {
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "ciclo_n": 1,
+      "carga_cierre_id": "4f08dafb-b293-4392-8f9a-f5bfabd8b6d0",
+      "km_desde": 31000,
+      "km_hasta": 31080,
+      "km_total": 80,
+      "costo": 30000,
+      "n_cargas": 1,
+      "cerrado_en": "2026-11-21T12:00:00+00:00"
+    },
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "ciclo_n": 1,
+      "carga_cierre_id": "2a9f127d-224e-43a7-9414-c28c9fe89273",
+      "km_desde": 52000,
+      "km_hasta": 52000,
+      "km_total": 0,
+      "costo": 60000,
+      "n_cargas": 1,
+      "cerrado_en": "2026-11-28T13:00:00+00:00"
+    },
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "ciclo_n": 2,
+      "carga_cierre_id": "6310c097-e41e-45b6-a0f2-1443bf3014c5",
+      "km_desde": 52000,
+      "km_hasta": 52200,
+      "km_total": 200,
+      "costo": 25000,
+      "n_cargas": 1,
+      "cerrado_en": "2026-12-01T15:00:00+00:00"
+    }
+  ],
+  "reparto": [
+    {
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "ciclo_n": 1,
+      "miembro_id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "origen": "registrado",
+      "km": 80
+    },
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "ciclo_n": 2,
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "origen": "registrado",
+      "km": 80
+    },
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "ciclo_n": 2,
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "origen": "registrado",
+      "km": 120
+    }
+  ],
+  "saldos": [
+    {
+      "miembro_id": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "nombre": "Balta",
+      "activo": true,
+      "pagado": 0,
+      "consumo": 15000,
+      "transferido": 5000,
+      "recibido": 0,
+      "saldo": -10000
+    },
+    {
+      "miembro_id": "392aa639-a7e7-4b31-87f2-14c54b827feb",
+      "nombre": "Cande",
+      "activo": true,
+      "pagado": 25000,
+      "consumo": 10000,
+      "transferido": 0,
+      "recibido": 0,
+      "saldo": 15000
+    },
+    {
+      "miembro_id": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "nombre": "Cleme",
+      "activo": true,
+      "pagado": 0,
+      "consumo": 30000,
+      "transferido": 0,
+      "recibido": 5000,
+      "saldo": -35000
+    },
+    {
+      "miembro_id": "702e50d9-aef5-439b-a7b5-fc45cd301e0d",
+      "nombre": "Magi",
+      "activo": true,
+      "pagado": 30000,
+      "consumo": 0,
+      "transferido": 0,
+      "recibido": 0,
+      "saldo": 30000
+    }
+  ],
+  "pendientes": [
+    {
+      "auto_id": "c8a2c71b-9d62-4a44-9b71-a4c9ea930fdc",
+      "nombre": "Maxus T60",
+      "por_vacios": 0,
+      "sin_cerrar": 10000
+    },
+    {
+      "auto_id": "5f8b04e8-7651-4713-9f25-98a58858ff29",
+      "nombre": "Subaru XV",
+      "por_vacios": 0,
+      "sin_cerrar": 0
+    }
+  ],
+  "pagos": [
+    {
+      "id": "dfc22b28-2a4e-4f2d-a014-76f2add2bb90",
+      "de": "4459c965-85f0-48b4-9c39-53b5063a4226",
+      "a": "622b7655-5a1f-441f-8c2f-b141c6c32b48",
+      "monto": 5000,
+      "nota": null,
+      "pagado_en": "2026-12-19T17:02:23.299787+00:00"
+    }
+  ]
+}

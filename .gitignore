@@ -1,0 +1,6 @@
+# Dependencias y archivos generados (no van al repo)
+node_modules/
+.vercel/
+tests/capturas/
+tests/muestra.xlsx
+.DS_Store
