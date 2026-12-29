@@ -204,9 +204,9 @@ svg { flex: none; }
 .navmes.solo { justify-content: center; padding: 10px 14px; font-size: 16px; }
 .navmes button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; font-size: 28px; font-weight: 800; line-height: 1; }
 .navmes button:disabled { opacity: 0.25; cursor: default; }
-.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-.cifra { padding: 12px 12px 10px; background: var(--blanco); border-radius: 12px; }
-.cifra b { display: block; overflow-wrap: anywhere; font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cifra { flex: 1 1 0; min-width: min-content; padding: 12px 12px 10px; background: var(--blanco); border-radius: 12px; }
+.cifra b { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cifra small { font-size: 14px; color: var(--suave); }
 .promedio { margin-top: 10px; font-size: 15px; }
 .promedio small { display: block; color: var(--suave); }
