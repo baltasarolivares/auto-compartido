@@ -215,6 +215,7 @@ svg { flex: none; }
 .barras .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .barras .fila b { font-weight: 800; }
 .barras .fila span { color: var(--suave); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.barras .tocar { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .medidor { height: 10px; margin-top: 5px; border-radius: 5px; background: var(--concreto); overflow: hidden; }
 .medidor i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
 .barras.compacto { margin-top: 6px; padding: 0; background: none; }

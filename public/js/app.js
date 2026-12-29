@@ -187,6 +187,12 @@ function render({ arriba = false } = {}) {
   }
   raiz.innerHTML = html;
   if (arriba) window.scrollTo(0, 0);
+  if (datos && v.enfocar) {
+    delete v.enfocar;
+    const enfocar = () => raiz.querySelector('.pestanas')?.scrollIntoView({ block: 'start' });
+    enfocar();
+    setTimeout(enfocar, 50); // otra vez, por si el navegador repone la posición al volver atrás
+  }
   if (datos && v.pantalla === 'form') prepararForm();
   if (datos && v.pantalla === 'pago') actualizarPago();
 }
@@ -271,7 +277,7 @@ function panelHistorial(autoId) {
 }
 
 // Barras de uso por persona (más "entre todos" y "por confirmar" si hay).
-function barrasUso(g, { conPlata = true, compacto = false } = {}) {
+function barrasUso(g, { conPlata = true, compacto = false, tocable = false } = {}) {
   const total = g.total.km;
   const filas = datos.miembros
     .map((m) => ({ id: m.id, nombre: m.nombre, color: color(m.id), ...(g.personas.get(m.id) || { km: 0, monto: 0 }) }))
@@ -288,7 +294,11 @@ function barrasUso(g, { conPlata = true, compacto = false } = {}) {
     if (!compacto) datosFila.push(porcentaje(f.km, total));
     if (conPlata && f.monto > 0) datosFila.push(pesos(f.monto));
     const ancho = total > 0 ? Math.max(f.km > 0 ? 1.5 : 0, (f.km / total) * 100) : 0;
-    return `<li style="--c:${f.color}"><div class="fila"><b>${esc(f.nombre)}</b><span>${datosFila.join(' · ')}</span></div><div class="medidor"><i style="width:${ancho.toFixed(1)}%"></i></div></li>`;
+    const contenido = `<div class="fila"><b>${esc(f.nombre)}</b><span>${datosFila.join(' · ')}</span></div><div class="medidor"><i style="width:${ancho.toFixed(1)}%"></i></div>`;
+    if (tocable && miembro(f.id)) {
+      return `<li style="--c:${f.color}"><button class="tocar" data-accion="uso-persona" data-valor="${f.id}" aria-label="Ver solo los números de ${esc(f.nombre)}">${contenido}</button></li>`;
+    }
+    return `<li style="--c:${f.color}">${contenido}</li>`;
   };
   return `<ul class="barras${compacto ? ' compacto' : ''}">${filas.map(fila).join('')}</ul>`;
 }
@@ -335,8 +345,10 @@ function panelUso(v) {
   const mes = v.usoMes && v.usoMes >= primerMes && v.usoMes <= mesActual ? v.usoMes : mesActual;
   const anio = v.usoAnio && v.usoAnio >= primerMes.slice(0, 4) && v.usoAnio <= anioActual ? v.usoAnio : anioActual;
   const elegido = auto(v.usoAuto) ? v.usoAuto : null;
+  const persona = miembro(v.usoPersona) ? v.usoPersona : null;
   const limites = limitesPeriodo(periodo, mes, anio);
-  const r = resumirUso(datos.uso || [], { ...limites, autoId: elegido });
+  const todos = resumirUso(datos.uso || [], { ...limites, autoId: elegido });
+  const r = persona ? resumirUso(datos.uso || [], { ...limites, autoId: elegido, miembroId: persona }) : todos;
   const inicio = elegido ? auto(elegido).inicio : datos.inicio;
 
   const chip = (accion, valor, texto, activo) =>
@@ -346,7 +358,11 @@ function panelUso(v) {
     </div>
     <div class="filtros" role="group" aria-label="Auto">
       ${chip('uso-auto', '', 'Los dos', !elegido)}${datos.autos.map((a) => chip('uso-auto', a.id, corto(a), elegido === a.id)).join('')}
-    </div>`;
+    </div>${
+      persona
+        ? `<div class="filtros"><button class="chip" style="--c:${color(persona)}" data-accion="uso-persona" data-valor="" aria-pressed="true" aria-label="Volver a ver a todos">Solo ${esc(nombre(persona))} ✕</button></div>`
+        : ''
+    }`;
   let navegador;
   if (periodo === 'todo') {
     navegador = `<p class="navmes solo">${inicio ? `Desde el ${fechaLarga(inicio)}` : 'Todavía no hay registros'}</p>`;
@@ -363,7 +379,10 @@ function panelUso(v) {
   }
   const cabeza = `${filtros}${navegador}`;
   if (r.total.km === 0 && r.total.manejadas === 0 && r.total.n_cargas === 0) {
-    return `${cabeza}<p class="nada">${datos.inicio ? 'No hay uso registrado en este período.' : 'Todavía no hay registros. Cuando alguien maneje, aquí aparece cuánto se usa cada auto.'}</p>`;
+    let vacio = 'No hay uso registrado en este período.';
+    if (!datos.inicio) vacio = 'Todavía no hay registros. Cuando alguien maneje, aquí aparece cuánto se usa cada auto.';
+    else if (persona) vacio = `${esc(nombre(persona))} no tiene uso registrado en este período.`;
+    return `${cabeza}<p class="nada">${vacio}</p>`;
   }
 
   const t = r.total;
@@ -378,12 +397,18 @@ function panelUso(v) {
   const precio = t.km_valorizados > 0 ? `<p class="promedio">La bencina salió a <b>${pesos(t.monto / t.km_valorizados)} por km</b>.</p>` : '';
 
   const hayPrecios = datos.ciclos.some((c) => c.km_total > 0);
+  const de = persona ? ` de ${esc(nombre(persona))}` : '';
   let notaPlata = '';
-  if (!hayPrecios) notaPlata = '<p class="fino">Con la primera boleta de estanque lleno aparece, al lado de cada uno, cuánto le costó su uso, y el precio por km.</p>';
-  else if (t.km_valorizados < t.km) notaPlata = `<p class="fino">${km(t.km - t.km_valorizados)} km todavía no tienen precio: se valorizan con la próxima boleta de estanque lleno.</p>`;
+  if (!hayPrecios) {
+    notaPlata = persona
+      ? '<p class="fino">Con la primera boleta de estanque lleno aparece cuánto le costó su uso.</p>'
+      : '<p class="fino">Con la primera boleta de estanque lleno aparece, al lado de cada uno, cuánto le costó su uso, y el precio por km.</p>';
+  } else if (t.km_valorizados < t.km) {
+    notaPlata = `<p class="fino">${km(t.km - t.km_valorizados)} km${de} todavía no tienen precio: se valorizan con la próxima boleta de estanque lleno.</p>`;
+  }
 
   let porAuto = '';
-  if (!elegido && datos.autos.length > 1) {
+  if (!elegido && datos.autos.length > 1 && r.autos.size > 0) {
     const filas = datos.autos
       .map((a) => {
         const ta = r.autos.get(a.id) || { km: 0 };
@@ -396,6 +421,24 @@ function panelUso(v) {
     porAuto = `<h2 class="subtitulo">Por auto</h2><ul class="barras">${filas.map((f) => f.html).join('')}</ul>`;
   }
 
+  const grafico = periodo !== 'mes' ? graficoUso(periodo, meses, r, { autoId: elegido, miembroId: persona }) : '';
+  if (persona) {
+    const plata =
+      t.monto > 0 || t.boletas > 0
+        ? `<p class="promedio">Le costó <b>${pesos(t.monto)}</b> por sus km${t.km_valorizados > 0 ? ` (a ${pesos(t.monto / t.km_valorizados)} por km)` : ''} y pagó <b>${pesos(t.boletas)}</b> en boletas.</p>`
+        : '';
+    return `${cabeza}
+    <div class="cifras">
+      <div class="cifra"><b>${km(t.km)}</b><small>km recorridos</small></div>
+      <div class="cifra"><b>${km(t.manejadas)}</b><small>${t.manejadas === 1 ? 'manejada' : 'manejadas'}</small></div>
+      <div class="cifra"><b>${porcentaje(t.km, todos.total.km)}</b><small>del uso</small></div>
+    </div>
+    ${promedios.length ? `<p class="promedio">Promedio: ${unir(promedios)}.${desdeInicio}</p>` : ''}
+    ${plata}
+    ${notaPlata}
+    ${grafico}
+    ${porAuto}`;
+  }
   return `${cabeza}
     <div class="cifras">
       <div class="cifra"><b>${km(t.km)}</b><small>km recorridos</small></div>
@@ -405,20 +448,37 @@ function panelUso(v) {
     ${promedios.length ? `<p class="promedio">Promedio: ${unir(promedios)}.${desdeInicio}</p>` : ''}
     ${precio}
     <h2 class="subtitulo">Quién lo usó</h2>
-    ${barrasUso(r)}
+    ${barrasUso(r, { tocable: true })}
+    <p class="fino">Toca un nombre para ver solo sus números.</p>
     ${notaPlata}
-    ${periodo !== 'mes' ? graficoMeses(r, meses) : ''}
+    ${grafico}
     ${porAuto}`;
 }
 
-// Km de cada mes, por persona (barras apiladas).
-function graficoMeses(r, meses) {
-  if (!meses.length) return '';
-  const maximo = Math.max(1, ...meses.map((m) => (r.meses.get(m) ? r.meses.get(m).total.km : 0)));
-  const columnas = meses
-    .map((mes, i) => {
-      const g = r.meses.get(mes);
-      const total = g ? g.total.km : 0;
+// Km de cada mes (o de cada año, en «Todo» con más de 12 meses), por persona (barras apiladas).
+function graficoUso(periodo, meses, r, filtro) {
+  let titulo = 'Km por mes';
+  let serie;
+  if (periodo === 'todo' && meses.length > 12) {
+    titulo = 'Km por año';
+    serie = [...new Set(meses.map((m) => m.slice(0, 4)))].map((a) => ({
+      etiqueta: a,
+      nombre: a,
+      g: resumirUso(datos.uso || [], { ...filtro, desde: `${a}-01`, hasta: `${a}-12` }),
+    }));
+  } else {
+    serie = meses.map((m, i) => ({
+      etiqueta: mesCorto(m) + (i === 0 || m.endsWith('-01') ? ` ${m.slice(2, 4)}` : ''),
+      nombre: nombreMes(m),
+      g: r.meses.get(m),
+    }));
+  }
+  if (!serie.length) return '';
+  const kmDe = (g) => (g ? g.total.km : 0);
+  const maximo = Math.max(1, ...serie.map((c) => kmDe(c.g)));
+  const columnas = serie
+    .map(({ etiqueta, g }) => {
+      const total = kmDe(g);
       const partes = [];
       if (g) {
         for (const m of datos.miembros) {
@@ -428,7 +488,6 @@ function graficoMeses(r, meses) {
         const otros = total - datos.miembros.reduce((s, m) => s + ((g.personas.get(m.id) || {}).km || 0), 0);
         if (otros > 0) partes.push(`<i style="--c:var(--suave);height:${((otros / total) * 100).toFixed(1)}%"></i>`);
       }
-      const etiqueta = mesCorto(mes) + (i === 0 || mes.endsWith('-01') ? ` ${mes.slice(2, 4)}` : '');
       return `<div class="grafico-col">
         <span class="grafico-valor">${km(total)}</span>
         <div class="grafico-area"><div class="grafico-barra" style="height:${((total / maximo) * 100).toFixed(1)}%">${partes.join('')}</div></div>
@@ -436,8 +495,8 @@ function graficoMeses(r, meses) {
       </div>`;
     })
     .join('');
-  const resumen = meses.map((m) => `${nombreMes(m)}: ${km(r.meses.get(m) ? r.meses.get(m).total.km : 0)} km`).join(', ');
-  return `<h2 class="subtitulo">Km por mes</h2>
+  const resumen = serie.map((c) => `${c.nombre}: ${km(kmDe(c.g))} km`).join(', ');
+  return `<h2 class="subtitulo">${titulo}</h2>
     <div class="grafico" role="img" aria-label="${esc(resumen)}">${columnas}</div>`;
 }
 
@@ -471,7 +530,7 @@ function bloqueComoVas(persona) {
   return `<div class="como-vas" style="--c:${color(persona)}">
     <h2>Cómo vas</h2>
     <ul>${filas.join('')}</ul>
-    <div class="item-pie"><button class="enlace" data-accion="ver-uso">Ver el uso de todos</button></div>
+    <div class="item-pie"><button class="enlace" data-accion="ver-uso" data-persona="${persona}">Ver todo mi uso</button></div>
   </div>`;
 }
 
@@ -1148,8 +1207,10 @@ raiz.addEventListener('click', (ev) => {
       detalles.delete(`${d.auto}|${d.mes}`);
       return render();
     case 'ver-uso':
-      pila[0] = { ...pila[0], tab: 'uso' };
+      pila[0] = { ...pila[0], tab: 'uso', usoPersona: d.persona, usoPeriodo: 'todo', usoAuto: null, enfocar: true };
       return alInicio();
+    case 'uso-persona':
+      return reemplazar({ ...v, usoPersona: d.valor || null }, { limpiar: false, arriba: false });
     case 'persona':
       return ir({ pantalla: 'autos', persona: d.id });
     case 'auto':

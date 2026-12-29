@@ -169,6 +169,10 @@ prueba('uso por mes, año y auto', () => {
   const todo = resumirUso(uso, limitesPeriodo('todo'));
   assert.equal(todo.total.km, 316);
   assert.equal(todo.entreTodos.km, 6);
+  const soloY = resumirUso(uso, { miembroId: Y });
+  assert.equal(soloY.total.km, 150, 'solo lo de Y: sin entre todos ni por confirmar');
+  assert.equal(soloY.total.manejadas, 4);
+  assert.equal(soloY.autos.get(OTRO).km, 30);
 });
 
 prueba('días y meses del período', () => {

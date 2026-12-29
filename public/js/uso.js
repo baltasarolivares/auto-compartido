@@ -34,9 +34,10 @@ export function limitesPeriodo(periodo, mes, anio) {
   return { desde: null, hasta: null };
 }
 
-// Suma el uso de un período y de un auto (autoId = null: los dos).
-// Devuelve el total, por persona, entre todos, por confirmar, por auto y por mes.
-export function resumirUso(uso, { desde = null, hasta = null, autoId = null } = {}) {
+// Suma el uso de un período, de un auto (autoId = null: los dos) y de una persona
+// (miembroId = null: todos). Devuelve el total, por persona, entre todos,
+// por confirmar, por auto y por mes.
+export function resumirUso(uso, { desde = null, hasta = null, autoId = null, miembroId = null } = {}) {
   const r = nuevoGrupo();
   r.autos = new Map();
   r.meses = new Map();
@@ -44,6 +45,7 @@ export function resumirUso(uso, { desde = null, hasta = null, autoId = null } = 
     if (desde && u.mes < desde) continue;
     if (hasta && u.mes > hasta) continue;
     if (autoId && u.auto_id !== autoId) continue;
+    if (miembroId && (u.categoria !== 'persona' || u.miembro_id !== miembroId)) continue;
     agregar(r, u);
     if (!r.autos.has(u.auto_id)) r.autos.set(u.auto_id, ceros());
     sumar(r.autos.get(u.auto_id), u);

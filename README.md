@@ -12,8 +12,8 @@ App familiar para repartir la bencina de los autos compartidos (Maxus T60 y Suba
 - Cada boleta con estanque lleno reparte su monto según los km de cada uno desde la boleta anterior. Cargar en plena manejada la corta en dos.
 - Los km por confirmar se confirman en el historial ("¿Quién manejó?"). Si nadie los confirma en 30 días, se reparten entre los cuatro.
 - En cada auto, el mes en curso se ve en detalle. Los meses anteriores quedan resumidos en una tarjeta (km, manejadas, boletas y uso de cada uno) que se abre con **Ver detalle**. Lo que tiene km por confirmar sigue a la vista aunque sea de un mes anterior.
-- La pestaña **Uso** muestra cuánto se usó cada auto por mes, año o todo: km, manejadas, bencina, promedios (km por día, por manejada y por mes), quién lo usó y un gráfico por mes.
-- Al elegir tu nombre, **Cómo vas** muestra tus km del mes, tus km desde tu último pago, tu saldo y los km que todavía no tienen precio (se cobran con la próxima boleta de estanque lleno).
+- La pestaña **Uso** muestra cuánto se usó cada auto por mes, año o todo: km, manejadas, bencina, promedios (km por día, por manejada y por mes), quién lo usó (al tocar un nombre se ven solo sus números) y un gráfico por mes, o por año cuando hay más de 12 meses.
+- Al elegir tu nombre, **Cómo vas** muestra tus km del mes, tus km desde tu último pago, tu saldo y los km que todavía no tienen precio (se cobran con la próxima boleta de estanque lleno). **Ver todo mi uso** abre la pestaña Uso con lo tuyo.
 - La ruedita de arriba muestra el historial mensual guardado en Supabase y lo descarga como tabla, por mes o completo: quién manejó, km, fecha, monto y monto por km, con las cargas de bencina entre medio y el corte de cada mes por persona.
 
 ## Estructura
