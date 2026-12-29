@@ -27,6 +27,7 @@ import {
   mesDeItem,
   separarHistorial,
   mesesAnteriores,
+  vaArriba,
 } from './uso.js';
 import { transferencias } from './cuentas.js';
 import { evaluarKm } from './reglas.js';
@@ -318,7 +319,10 @@ function tarjetaMes(autoId, m) {
     else if (det.estado === 'error') {
       detalle = `<p class="nada">${esc(det.mensaje)} <button class="enlace" data-accion="mes-reintentar" data-auto="${autoId}" data-mes="${m.mes}">Intentar de nuevo</button></p>`;
     } else {
-      const items = construirHistorial(det.eventos, det.vacios, det.asignaciones).filter((it) => mesDeItem(it) === m.mes);
+      const mesActual = mesDe(datos.ahora);
+      const items = construirHistorial(det.eventos, det.vacios, det.asignaciones).filter(
+        (it) => mesDeItem(it) === m.mes && !vaArriba(it, mesActual),
+      );
       detalle = items.length ? `<ol class="historial">${items.map(itemHistorial).join('')}</ol>` : '<p class="nada">No hay movimientos en este mes.</p>';
     }
   }

@@ -16,6 +16,7 @@ import {
   mesDeItem,
   separarHistorial,
   mesesAnteriores,
+  vaArriba,
 } from '../public/js/uso.js';
 
 const d = JSON.parse(readFileSync(new URL('./muestra.json', import.meta.url)));
@@ -231,6 +232,12 @@ prueba('historial: este mes en detalle y meses anteriores resumidos', () => {
   const enero = separarHistorial(items, '2027-01');
   assert.deepEqual(enero.esteMes.map(etiqueta), ['Balta:en_curso'], 'la manejada abierta sigue arriba aunque empezó antes');
   assert.deepEqual(enero.pendientes.map(etiqueta), ['Magi:cerrada_por_otro'], 'los km por confirmar de diciembre siguen a la vista');
+  const detalleDic = items.filter((it) => mesDeItem(it) === '2026-12' && !vaArriba(it, '2027-01'));
+  assert.deepEqual(
+    detalleDic.map(etiqueta),
+    ['carga:2026-12', 'Balta:cortada', 'vacio:2026-12', 'Cande:terminada', 'carga:2026-12'],
+    'el detalle de diciembre no repite lo que ya está arriba (en curso y por confirmar)',
+  );
   const meses = mesesAnteriores(uso, AUTO, '2027-01');
   assert.deepEqual(meses.map((m) => `${m.mes}:${m.total.km}`), ['2026-12:60', '2026-11:130', '2026-10:80']);
   assert.equal(meses[1].personas.get(Y).monto, 21333);

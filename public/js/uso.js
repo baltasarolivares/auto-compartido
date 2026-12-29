@@ -141,6 +141,10 @@ export function separarHistorial(items, mesActual) {
   return { esteMes, pendientes };
 }
 
+// Lo que el historial muestra arriba, en detalle: lo de este mes, lo que sigue en
+// curso y lo que tiene km por confirmar. El detalle de un mes anterior no lo repite.
+export const vaArriba = (it, mesActual) => mesDeItem(it) === mesActual || it.estado === 'en_curso' || tienePendientes(it);
+
 // Meses anteriores de un auto, resumidos, del más nuevo al más antiguo.
 export function mesesAnteriores(uso, autoId, mesActual) {
   const r = resumirUso(uso, { autoId, hasta: sumarMeses(mesActual, -1) });
