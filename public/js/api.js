@@ -47,6 +47,11 @@ export function estado(limite = LIMITE_EVENTOS) {
   return pedir('/rest/v1/rpc/app_estado', { metodo: 'POST', cuerpo: { p_limite: limite } });
 }
 
+// Detalle de un mes de un auto, para abrirlo desde su resumen (mes = 'AAAA-MM').
+export function detalleMes(autoId, mes) {
+  return pedir('/rest/v1/rpc/app_mes', { metodo: 'POST', cuerpo: { p_auto_id: autoId, p_mes: mes } });
+}
+
 // Historial mensual guardado en Supabase (vista v_historial_mensual). mes = 'AAAA-MM' o null para todo.
 export function historialMensual(mes = null) {
   const filtro = mes ? `&mes=eq.${encodeURIComponent(mes)}` : '';

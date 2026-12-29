@@ -183,3 +183,61 @@ svg { flex: none; }
   .persona, .auto, .btn, .chip { transition: transform 0.08s ease; }
   .persona:active, .auto:active, .btn:active, .chip:active { transform: scale(0.98); }
 }
+
+/* Historial por mes */
+.separador { margin: 20px 0 0; font-size: 14px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--suave); }
+.separador + .historial { margin-top: 10px; }
+.mes-bloque { margin-top: 10px; }
+.mes-bloque > .historial { margin: 8px 0 0 12px; }
+.mes-bloque > .nada { padding: 10px 2px 0 12px; }
+.mes { padding: 12px 14px 4px 16px; background: var(--blanco); border-left: 6px solid var(--asfalto); border-radius: 10px; }
+.mes-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mes-cabeza h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.mes-cabeza span { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mes .fino { margin-top: 2px; }
+
+/* Uso */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.filtros + .filtros { margin-top: 8px; }
+.filtros .chip { min-height: 40px; padding: 4px 14px; font-size: 15px; }
+.navmes { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin-top: 12px; padding: 4px; background: var(--blanco); border-radius: 12px; font-size: 19px; font-weight: 800; }
+.navmes.solo { justify-content: center; padding: 10px 14px; font-size: 16px; }
+.navmes button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; font-size: 28px; font-weight: 800; line-height: 1; }
+.navmes button:disabled { opacity: 0.25; cursor: default; }
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.cifra { padding: 12px 12px 10px; background: var(--blanco); border-radius: 12px; }
+.cifra b { display: block; overflow-wrap: anywhere; font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifra small { font-size: 14px; color: var(--suave); }
+.promedio { margin-top: 10px; font-size: 15px; }
+.promedio small { display: block; color: var(--suave); }
+.barras { margin: 0; padding: 8px 14px; list-style: none; background: var(--blanco); border-radius: 12px; }
+.barras li { padding: 7px 0; }
+.barras .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.barras .fila b { font-weight: 800; }
+.barras .fila span { color: var(--suave); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.medidor { height: 10px; margin-top: 5px; border-radius: 5px; background: var(--concreto); overflow: hidden; }
+.medidor i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
+.barras.compacto { margin-top: 6px; padding: 0; background: none; }
+.barras.compacto li { padding: 3px 0; font-size: 15px; }
+.barras.compacto .medidor { height: 7px; margin-top: 3px; }
+.grafico { display: flex; align-items: stretch; gap: 6px; padding: 12px 12px 8px; background: var(--blanco); border-radius: 12px; overflow-x: auto; }
+.grafico-col { display: flex; flex: 1 0 28px; flex-direction: column; align-items: center; }
+.grafico-valor { font-size: 12px; font-weight: 700; color: var(--suave); font-variant-numeric: tabular-nums; }
+.grafico-area { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 120px; }
+.grafico-barra { display: flex; flex-direction: column-reverse; width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; overflow: hidden; }
+.grafico-barra i { display: block; flex: none; background: var(--c); }
+.grafico-mes { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--suave); white-space: nowrap; }
+
+/* Cómo vas */
+.como-vas { margin-top: 24px; padding: 14px 16px 4px; background: var(--blanco); border-left: 6px solid var(--c); border-radius: 12px; }
+.como-vas h2 { font-size: 20px; font-weight: 800; }
+.como-vas ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.como-vas li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--concreto); }
+.como-vas li:last-child { border-bottom: 0; }
+.como-vas li b { flex: none; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.como-vas li small { display: block; font-size: 14px; color: var(--suave); }
+
+/* Pantallas angostas: que quepan las cuatro pestañas */
+@media (max-width: 380px) {
+  .pestanas button { padding: 12px 9px 10px; }
+}

@@ -5,7 +5,18 @@ import { construirHistorial, repartoDeCarga, resumirReparto } from '../public/js
 import { transferencias } from '../public/js/cuentas.js';
 import { evaluarKm } from '../public/js/reglas.js';
 import { filasMensuales, excelMensual } from '../public/js/exportar.js';
-import { km, pesos, rangoFechas, serieExcel, nombreMes } from '../public/js/formato.js';
+import { km, pesos, rangoFechas, serieExcel, nombreMes, sumarMeses, mesTitulo } from '../public/js/formato.js';
+import {
+  limitesPeriodo,
+  resumirUso,
+  diasDelPeriodo,
+  mesesDelPeriodo,
+  precioKm,
+  comoVas,
+  mesDeItem,
+  separarHistorial,
+  mesesAnteriores,
+} from '../public/js/uso.js';
 
 const d = JSON.parse(readFileSync(new URL('./muestra.json', import.meta.url)));
 const mensual = JSON.parse(readFileSync(new URL('./muestra-mensual.json', import.meta.url)));
@@ -119,6 +130,106 @@ prueba('historial mensual con cargas entre medio y corte por mes', () => {
   const porConfirmar = filas.find((f) => Array.isArray(f) && f[5] === 'Km por confirmar');
   assert.match(porConfirmar[8], /Probable: Magi/);
   writeFileSync(new URL('./muestra.xlsx', import.meta.url), excelMensual(mensual.historial, mensual.cortes));
+});
+
+// ---------- uso y meses resumidos ----------
+// Mismo escenario que se probó en Supabase (en una transacción que se deshizo):
+// un auto, dos personas, boletas en octubre y noviembre, un pago el 15 de diciembre.
+const X = 'persona-x';
+const Y = 'persona-y';
+const AUTO = 'auto-1';
+const OTRO = 'auto-2';
+const fila = (mes, auto_id, miembro_id, categoria, km, km_valorizados, monto, boletas, n_cargas, manejadas) => ({
+  mes, auto_id, miembro_id, categoria, km, km_valorizados, monto, boletas, n_cargas, manejadas,
+});
+const uso = [
+  fila('2026-10', AUTO, X, 'persona', 80, 80, 58000, 50000, 1, 1),
+  fila('2026-11', AUTO, X, 'persona', 50, 40, 10667, 40000, 1, 1),
+  fila('2026-11', AUTO, Y, 'persona', 80, 80, 21333, 0, 0, 1),
+  fila('2026-12', AUTO, X, 'persona', 20, 0, 0, 0, 0, 1),
+  fila('2026-12', AUTO, Y, 'persona', 40, 0, 0, 0, 0, 2),
+  fila('2026-12', OTRO, Y, 'persona', 30, 0, 0, 0, 0, 1),
+  fila('2026-12', OTRO, null, 'por_confirmar', 10, 0, 0, 0, 0, 0),
+  fila('2027-01', AUTO, null, 'entre_todos', 6, 0, 0, 0, 0, 0),
+];
+
+prueba('uso por mes, año y auto', () => {
+  const dic = resumirUso(uso, limitesPeriodo('mes', '2026-12', '2026'));
+  assert.equal(dic.total.km, 100);
+  assert.equal(dic.total.manejadas, 4);
+  assert.equal(dic.personas.get(Y).km, 70);
+  assert.equal(dic.porConfirmar.km, 10);
+  assert.equal(dic.autos.get(OTRO).km, 40);
+  const anio = resumirUso(uso, { ...limitesPeriodo('anio', '2026-12', '2026'), autoId: AUTO });
+  assert.equal(anio.total.km, 270);
+  assert.equal(anio.total.boletas, 90000);
+  assert.equal(anio.total.monto, 90000, 'lo cobrado calza con las boletas que cerraron ciclo');
+  assert.equal(anio.total.km_valorizados, 200);
+  assert.deepEqual([...anio.meses.keys()], ['2026-10', '2026-11', '2026-12']);
+  const todo = resumirUso(uso, limitesPeriodo('todo'));
+  assert.equal(todo.total.km, 316);
+  assert.equal(todo.entreTodos.km, 6);
+});
+
+prueba('días y meses del período', () => {
+  const inicio = '2026-12-20T15:03:32Z'; // 20 dic, 12:03 en Santiago
+  const ahora = '2026-12-29T18:00:00Z';
+  assert.equal(diasDelPeriodo(limitesPeriodo('mes', '2026-12'), inicio, ahora), 10);
+  assert.equal(diasDelPeriodo(limitesPeriodo('mes', '2026-11'), inicio, ahora), 0);
+  assert.equal(diasDelPeriodo(limitesPeriodo('mes', '2026-11'), '2026-10-30T13:00:00Z', ahora), 30);
+  assert.equal(diasDelPeriodo(limitesPeriodo('todo'), '2026-10-30T13:00:00Z', ahora), 61);
+  assert.deepEqual(mesesDelPeriodo(limitesPeriodo('anio', null, '2026'), '2026-10-30T13:00:00Z', ahora), ['2026-10', '2026-11', '2026-12']);
+  assert.deepEqual(mesesDelPeriodo(limitesPeriodo('todo'), '2026-11-15T13:00:00Z', '2027-02-01T13:00:00Z'), ['2026-11', '2026-12', '2027-01', '2027-02']);
+  assert.equal(sumarMeses('2026-12', 1), '2027-01');
+  assert.equal(mesTitulo('2027-01'), 'Enero 2027');
+});
+
+prueba('cómo vas: km del mes, desde el último pago y sin precio', () => {
+  const d0 = {
+    uso,
+    autos: [{ id: AUTO, nombre: 'Maxus T60' }, { id: OTRO, nombre: 'Subaru XV' }],
+    ciclos: [
+      { auto_id: AUTO, ciclo_n: 1, km_total: 50, costo: 50000 },
+      { auto_id: AUTO, ciclo_n: 2, km_total: 150, costo: 40000 },
+    ],
+    saldos: [{ miembro_id: Y, saldo: -16333 }],
+    desde_pago: [
+      { miembro_id: Y, desde: '2026-12-15T15:00:00Z', auto_id: AUTO, km: 0 },
+      { miembro_id: Y, desde: '2026-12-15T15:00:00Z', auto_id: OTRO, km: 30 },
+    ],
+  };
+  const r = comoVas(d0, Y, '2026-12');
+  assert.equal(r.kmMes, 70);
+  assert.equal(r.kmTotalMes, 100);
+  assert.equal(r.manejadasMes, 3);
+  assert.deepEqual(r.manejadasPorAuto.map((x) => `${x.auto_id}:${x.n}`), ['auto-1:2', 'auto-2:1']);
+  assert.equal(r.fechaPago, '2026-12-15T15:00:00Z');
+  assert.equal(r.kmDesdePago, 30);
+  assert.equal(r.kmSinPrecio, 70, '40 km en el auto 1 y 30 en el auto 2');
+  assert.equal(r.kmEstimables, 40, 'solo el auto 1 tiene precio del último estanque');
+  assert.equal(Math.round(r.estimado), 10667);
+  assert.equal(r.saldo, -16333);
+  assert.equal(precioKm(d0.ciclos, OTRO), null);
+});
+
+prueba('historial: este mes en detalle y meses anteriores resumidos', () => {
+  const items = construirHistorial(
+    d.eventos.filter((e) => e.auto_id === maxus.id),
+    d.vacios.filter((v) => v.auto_id === maxus.id),
+    d.asignaciones.filter((a) => a.auto_id === maxus.id),
+  );
+  const { esteMes, pendientes } = separarHistorial(items, '2026-12');
+  const etiqueta = (it) => (it.clase === 'manejada' ? `${nombre(it.miembro)}:${it.estado}` : `${it.clase}:${mesDeItem(it)}`);
+  assert.deepEqual(esteMes.map(etiqueta), [
+    'Balta:en_curso', 'carga:2026-12', 'Balta:cortada', 'Magi:cerrada_por_otro', 'vacio:2026-12', 'Cande:terminada', 'carga:2026-12',
+  ]);
+  assert.equal(pendientes.length, 0, 'lo de noviembre no tiene km por confirmar: queda solo en su resumen');
+  const enero = separarHistorial(items, '2027-01');
+  assert.deepEqual(enero.esteMes.map(etiqueta), ['Balta:en_curso'], 'la manejada abierta sigue arriba aunque empezó antes');
+  assert.deepEqual(enero.pendientes.map(etiqueta), ['Magi:cerrada_por_otro'], 'los km por confirmar de diciembre siguen a la vista');
+  const meses = mesesAnteriores(uso, AUTO, '2027-01');
+  assert.deepEqual(meses.map((m) => `${m.mes}:${m.total.km}`), ['2026-12:60', '2026-11:130', '2026-10:80']);
+  assert.equal(meses[1].personas.get(Y).monto, 21333);
 });
 
 console.log(`\n${n} pruebas OK`);
